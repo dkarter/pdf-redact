@@ -5,12 +5,19 @@ on:
     types:
       - published
 
-permissions:
-  contents: write
+permissions: {}
+
+# Runs that release or deploy wait for each other instead of being cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.release.tag_name }}
+  cancel-in-progress: false
 
 jobs:
   build-and-upload:
+    permissions:
+      contents: write
     runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -34,12 +41,15 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           ref: ${{ github.event.release.tag_name }}
 
       - name: Set up mise
-        uses: jdx/mise-action@v3.6.1
+        uses: jdx/mise-action@6d1e696aa24c1aa1bcc1adea0212707c71ab78a8 # v3.6.1
+        with:
+          # Release builds never restore a cache.
+          cache: false
 
       - name: Generate shell completions
         # should only run once
@@ -71,18 +81,20 @@ jobs:
           "ASSET_NAME=$assetName" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
 
       - name: Upload asset to release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ github.event.release.tag_name }}
-          files: ${{ env.ASSET_NAME }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$TAG" "$ASSET_NAME" --clobber
 
       - name: Upload completion assets to release
         # should only run once
         if: matrix.target_os == 'linux'
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ github.event.release.tag_name }}
-          files: |
-            src/pdf_redact/completions/pdf-redact.bash
-            src/pdf_redact/completions/pdf-redact.zsh
-            src/pdf_redact/completions/pdf-redact.fish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: >-
+          gh release upload "$TAG" --clobber
+          src/pdf_redact/completions/pdf-redact.bash
+          src/pdf_redact/completions/pdf-redact.zsh
+          src/pdf_redact/completions/pdf-redact.fish

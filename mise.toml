@@ -1,11 +1,13 @@
 [tools]
+arbitre = "3.1.0"
+betterleaks = "2.0.3"
 committed = "latest"
 dprint = "latest"
-gitleaks = "latest"
-lefthook = "latest"
+hk = "2.17.0"
 python = "3.14.3"
+shellcheck = "0.12.0"
 task = "latest"
 usage = "latest"
 
 [hooks]
-postinstall = "lefthook install"
+postinstall = "hk install --mise"

@@ -46,7 +46,7 @@ jobs:
           ref: ${{ github.event.release.tag_name }}
 
       - name: Set up mise
-        uses: jdx/mise-action@6d1e696aa24c1aa1bcc1adea0212707c71ab78a8 # v3.6.1
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           # Release builds never restore a cache.
           cache: false

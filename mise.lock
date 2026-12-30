@@ -352,48 +352,48 @@ url = "https://github.com/go-task/task/releases/download/v3.55.0/task_windows_am
 url_api = "https://api.github.com/repos/go-task/task/releases/assets/819289238"
 
 [[tools.usage]]
-version = "7.6.0"
+version = "8.0.0"
 backend = "packslip:github.com/jdx/usage"
 specifiers = ["latest"]
 
 [tools.usage."platforms.linux-arm64"]
-checksum = "sha256:bcbea19bc49173ad76256a19bb0daecf359f50da3af4744595441a753e9c8880"
-url = "https://github.com/jdx/usage/releases/download/v7.6.0/usage-aarch64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:5ff64c58b8bc896dfb4248ebb57449097f6941298aa5b0186f0692d3d31bcb82"
+url = "https://github.com/jdx/usage/releases/download/v8.0.0/usage-aarch64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.linux-arm64-musl"]
-checksum = "sha256:f394689a194b95fc6b8132c0224eb932c415dba33492f33a5b2f8a0f05edfdb4"
-url = "https://github.com/jdx/usage/releases/download/v7.6.0/usage-aarch64-unknown-linux-musl.tar.gz"
+checksum = "sha256:a1dd38f4478a46982435f138b06cd9f1bc991db9de1930d057a3f3c364858f12"
+url = "https://github.com/jdx/usage/releases/download/v8.0.0/usage-aarch64-unknown-linux-musl.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.linux-x64"]
-checksum = "sha256:52a3ccd6dc782c8a96dc16ee6984ff687f652f4f5467d5486dd4a2897a4f566b"
-url = "https://github.com/jdx/usage/releases/download/v7.6.0/usage-x86_64-unknown-linux-gnu.tar.gz"
+checksum = "sha256:00c39b500b231f646ffd02948bed01c1e30f920127c57af08690c3fa92bc034c"
+url = "https://github.com/jdx/usage/releases/download/v8.0.0/usage-x86_64-unknown-linux-gnu.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.linux-x64-musl"]
-checksum = "sha256:7354c5aa21fef7f3f2d29c8de5e8ad9b646aa54aad53a6fbee6f51939d5883ca"
-url = "https://github.com/jdx/usage/releases/download/v7.6.0/usage-x86_64-unknown-linux-musl.tar.gz"
+checksum = "sha256:d65e579db362cb4cc4836fc4b17bdfb2e9dd3c4b75c71e255b7ac6b9eff33bc0"
+url = "https://github.com/jdx/usage/releases/download/v8.0.0/usage-x86_64-unknown-linux-musl.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.macos-arm64"]
-checksum = "sha256:d6175430b426aa5c238dc330b97d3fcab6e5ea666d45387482b1fd8d297bb958"
-url = "https://github.com/jdx/usage/releases/download/v7.6.0/usage-universal-apple-darwin.tar.gz"
+checksum = "sha256:a6161974b3ce4a0d105434237b2ccb1c814fda12ed05df0b31dca43ef7452ae1"
+url = "https://github.com/jdx/usage/releases/download/v8.0.0/usage-universal-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.macos-x64"]
-checksum = "sha256:d6175430b426aa5c238dc330b97d3fcab6e5ea666d45387482b1fd8d297bb958"
-url = "https://github.com/jdx/usage/releases/download/v7.6.0/usage-universal-apple-darwin.tar.gz"
+checksum = "sha256:a6161974b3ce4a0d105434237b2ccb1c814fda12ed05df0b31dca43ef7452ae1"
+url = "https://github.com/jdx/usage/releases/download/v8.0.0/usage-universal-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
 
 [tools.usage."platforms.windows-x64"]
-checksum = "sha256:b7c8b703de8679729c705016e802796dbb813d34f032cf1778057cefd7c50f03"
-url = "https://github.com/jdx/usage/releases/download/v7.6.0/usage-x86_64-pc-windows-msvc.zip"
+checksum = "sha256:1df2dd0155d21c4e60a6dc2f7bc2ea7148961667519d8a567cbfe49cd645f8c5"
+url = "https://github.com/jdx/usage/releases/download/v8.0.0/usage-x86_64-pc-windows-msvc.zip"
 signer = "sigstore-oidc:https://github.com/jdx/usage/.github/workflows/publish-cli.yml"
 repository_ids = { repository = "677629099" }
